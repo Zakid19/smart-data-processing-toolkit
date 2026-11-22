@@ -1,0 +1,13 @@
+customer_id,customer_name,age,email,city,total_purchase
+C001,Andi Saputra,23,andi@example.com,Jakarta,150000
+C002,Budi Santoso,28,budi@example.com,Bandung,250000
+C003,Citra Lestari,,citra@example.com,Jakarta,175000
+C004,Dewi Anggraini,25,,Surabaya,300000
+C005,Eko Pratama,31,eko@example.com,jakarta,450000
+C006,Fajar Ramadhan,22,fajar@example.com,Bandung,125000
+C007,Gita Permata,27,gita@example.com,Surabaya,200000
+C008,Hendra Wijaya,29,hendra@example.com, Bandung ,350000
+C009,Indah Sari,24,indah@example.com,JAKARTA,180000
+C010,Joko Susilo,35,joko@example.com,Surabaya,500000
+C011,Andi Saputra,23,andi@example.com,Jakarta,150000
+C012,Lina Marlina,26,lina@example.com,,220000

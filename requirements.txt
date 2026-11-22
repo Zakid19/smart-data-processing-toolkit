@@ -1,0 +1,12 @@
+# User Interface
+streamlit>=1.40,<2.0
+
+# Data Processing
+pandas>=2.2,<3.0
+numpy>=1.26,<3.0
+
+# Excel Processing
+openpyxl>=3.1,<4.0
+
+# Testing
+pytest>=8.0,<10.0
