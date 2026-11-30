@@ -1,0 +1,359 @@
+
+## 5. Full code — `develop.txt`
+
+Ganti seluruh isi `develop.txt`:
+
+```text
+SMART DATA PROCESSING TOOLKIT
+PROJECT DEVELOPMENT LOG
+
+==================================================
+1. PROJECT GOVERNANCE
+==================================================
+
+Development must follow:
+1. Approved Phase 1 requirements and system design.
+2. Approved application workflow and MVP scope.
+3. Approved technical decisions.
+4. The approved eight-phase roadmap.
+5. Results and decisions from previous phases.
+
+At the beginning of every new phase:
+- Review this development log and prior decisions.
+- Summarize objective, scope, modules, deliverables,
+  dependencies, and acceptance criteria.
+- Explain necessary technical changes before implementation.
+
+Do not ask the user to repeat established decisions.
+Do not silently change approved architecture, dependencies,
+requirements, or project scope.
+
+Code delivery rules:
+- Provide complete source code for every created or updated file.
+- Use separate code blocks per file.
+- Never provide incomplete implementation snippets.
+- Include relevant automated tests and run instructions.
+- Never claim tests passed without execution evidence.
+- Identify created and updated files clearly.
+- Deliver source code directly in the conversation code blocks.
+- Do not use ZIP/download patches as the primary code delivery method.
+
+==================================================
+2. PROJECT BASELINE
+==================================================
+
+Project: Smart Data Processing Toolkit
+Language: Python 3.11
+UI: Streamlit
+Data processing: Pandas and NumPy
+Excel: OpenPyXL
+Testing: Pytest
+Architecture: Modular Layered Architecture
+Deployment: Local-first
+Budget: Zero budget
+Strategy: Incremental MVP development
+
+==================================================
+3. APPROVED ROADMAP
+==================================================
+
+PHASE 1 — Requirement Analysis & System Design
+Status: Approved.
+
+PHASE 2 — Environment Setup & Project Initialization
+Status: Reported complete by user.
+
+PHASE 3 — Core Data Processing Engine
+Status: Completed.
+
+User-reported verification:
+77 automated tests passed.
+
+PHASE 4 — Streamlit UI Development
+Status: Completed and approved by the user.
+
+PHASE 5 — Application Integration
+Status: In progress; implementation review prepared.
+
+PHASE 6 — Testing & Quality Assurance
+Status: Pending.
+
+PHASE 7 — Documentation & Portfolio Preparation
+Status: Pending.
+
+PHASE 8 — Final Review & Release
+Status: Pending.
+
+No phase may be marked complete until its acceptance criteria
+are verified and the user approves moving forward.
+
+==================================================
+4. APPROVED ARCHITECTURE
+==================================================
+
+Presentation Layer:
+- Streamlit UI.
+
+Application Layer:
+- Workflow orchestration and processing pipeline.
+
+Processing Layer:
+- Data Import
+- Data Profiling
+- Data Cleaning
+- Data Validation
+- Data Transformation
+- Data Export
+- Data Quality Reporting
+
+Infrastructure and Shared Layer:
+- Configuration
+- Logging
+- Exception Handling
+- File Management
+- Shared Utilities
+
+The processing engine must remain independent from Streamlit.
+
+==================================================
+5. DATA INTEGRITY RULES
+==================================================
+
+- Original datasets must never be modified.
+- Processing must use independent working copies.
+- Destructive operations must be transparent.
+- Processing failures must not corrupt source data.
+- Processing stages must have verifiable outputs.
+- Invalid records must remain accessible for review.
+- UI configuration must not execute processing implicitly.
+
+==================================================
+6. APPROVED PROCESSING WORKFLOW
+==================================================
+
+1. Data Import
+2. Dataset Preview
+3. Initial Data Profiling
+4. Cleaning Configuration
+5. Data Cleaning
+6. Initial Validation
+7. Data Transformation
+8. Final Validation
+9. Final Data Profiling
+10. Data Quality Reporting
+11. Data Export
+
+Initial validation must not automatically discard records
+that may be repaired through transformation.
+
+Final validation determines the final valid and invalid records.
+
+Configuration naming contract:
+- Cleaning missing-value strategies use original uploaded
+  column names because missing-value handling occurs before
+  column-name normalization.
+- Validation and transformation rules use post-cleaning
+  column names.
+
+==================================================
+7. PHASE 4 IMPLEMENTATION STATUS
+==================================================
+
+Phase 4 — Streamlit UI Development
+Status: Completed and approved by the user.
+
+Completed batches:
+- 4.1–4.3 UI foundation, upload, preview, and profiling.
+- 4.4 Cleaning configuration.
+- 4.5 Validation configuration.
+- 4.6 Transformation configuration.
+- 4.7 Processing execution.
+- 4.8 Processing results, quality report, and export.
+- 4.9 Consolidated UI testing package and finalization.
+
+The user approved moving to Phase 5. Manual UI testing was deferred
+until Phase 4 implementation was complete. Do not reopen Phase 4
+unless a concrete integration defect requires it.
+
+==================================================
+8. PHASE 5 APPLICATION INTEGRATION STATUS
+==================================================
+
+Phase 5 objective:
+Integrate the Streamlit presentation layer with the core processing
+engine through a dedicated application layer, while preserving the
+approved workflow, data integrity rules, and modular architecture.
+
+Batch 5.1 — Integration Assessment & Architecture Review
+Status: Completed.
+
+Deliverable:
+- docs/phase5-integration-assessment.md
+
+Key findings:
+- DataProcessor exposes profile(), process(), and export().
+- The core processing engine remains independent of Streamlit.
+- An application layer was required to centralize use-case orchestration.
+
+Batch 5.2 — Application Layer Foundation
+Status: Completed.
+
+Created:
+- src/application/__init__.py
+- src/application/dataset_service.py
+
+Batch 5.3 — Session State & Data Flow Integration
+Status: Completed and confirmed by the user.
+
+Created:
+- ui/session_state.py
+- tests/test_session_state.py
+
+Integrated dataset state, profiling cache, processing result state,
+and export flow through the application service.
+
+Batch 5.4 — Processing Pipeline Integration
+Status: Implemented; user confirmed local completion before Batch 5.5.
+
+Created:
+- src/application/processing_service.py
+- tests/test_processing_application_service.py
+
+Updated:
+- src/application/dataset_service.py
+- src/application/__init__.py
+- tests/test_application_service.py
+
+The application service validates processing input, protects the
+source DataFrame with an independent working copy, delegates to the
+core engine, and validates the returned ProcessingResult contract.
+
+Batch 5.5 — Error Handling & Logging Integration
+Status: Implemented; user confirmed local completion before Batch 5.6.
+
+Implemented:
+- Dataset import errors are preserved when already classified and
+  unexpected import exceptions are wrapped as FileImportError.
+- Unexpected processing exceptions are logged and wrapped as a
+  user-safe ProcessingError.
+- Application-level processing contract failures are logged.
+- Existing core ProcessingError instances are propagated without
+  duplicate application-layer logging.
+- Streamlit UI displays user-facing exception messages only; internal
+  exception details remain available for logs/debugging.
+- Duplicate UI logging for errors already handled by lower layers was
+  removed.
+
+Updated:
+- app.py
+- src/application/dataset_service.py
+- src/application/processing_service.py
+- ui/processing_view.py
+- ui/results_view.py
+
+Created:
+- tests/test_error_handling_integration.py
+
+Workspace verification:
+- Python compilation completed successfully.
+- 171 automated tests passed.
+- This result is from the development workspace and is not a claim
+  that the user's local environment has been tested.
+
+Batch 5.6 — Application Integration Testing & Regression Verification
+Status: Implemented; user confirmed local completion before Batch 5.7.
+
+Created:
+- tests/test_application_integration.py
+
+Integration coverage:
+- Real CSV import through DatasetApplicationService.
+- Initial profiling and full processing pipeline execution.
+- Initial validation retains records for transformation.
+- Transformation repairs a record before final validation.
+- Final valid/invalid record partition remains consistent.
+- Processed, valid, and invalid dataset export to CSV and XLSX.
+- Original imported DataFrame remains unchanged after profiling,
+  processing, and export.
+- Processing failure does not mutate the imported source DataFrame.
+- Replacing the active dataset invalidates cached profile and results.
+- Changing processing configuration makes the prior result stale.
+- Profile cache is rebuilt when the dataset signature changes.
+
+Workspace verification:
+- Python compilation completed successfully.
+- 179 automated tests passed (171 existing + 8 new integration tests).
+- git diff --check completed without errors.
+- This result is from the development workspace and is not a claim
+  that the user's local environment has been tested.
+
+Batch 5.7 — Phase 5 Integration Review & Finalization
+Status: Review implemented; awaiting user acceptance and target-environment
+verification.
+
+Created:
+- docs/phase5-integration-review.md
+
+Updated:
+- .gitignore
+- develop.txt
+
+Review findings:
+- Application Layer coordinates dataset use cases through dedicated services.
+- Core processing and inspected processing modules do not import Streamlit.
+- Session-state helpers remain in the presentation layer and are independently testable.
+- Source DataFrame protection, processing-result contracts, validation
+  semantics, stale-result invalidation, and CSV/XLSX export are covered by
+  automated tests.
+- The previous .gitignore contained a global '*' rule that ignored all
+  untracked files. It has been replaced with targeted exclusions.
+
+Workspace verification:
+- Python compilation completed successfully.
+- 179 automated tests passed.
+- git diff --check completed without errors.
+- Python runtime used for verification: 3.13.5, not the approved 3.11 baseline.
+- Streamlit was unavailable in the development runtime; application startup
+  and browser-level UI behavior remain unverified here.
+
+Phase 5 conclusion:
+- Batches 5.1–5.6 implementation and automated integration contracts are
+  reviewed and have user-reported local completion.
+- Phase 5 is not formally closed until target Python 3.11 compatibility,
+  Streamlit startup/manual UI checks, and user approval are complete.
+
+Next phase:
+- Phase 6 — Testing & Quality Assurance, after Phase 5 is formally approved.
+
+Do not mark Phase 5 complete until its acceptance criteria are verified
+and the user approves moving forward.
+
+==================================================
+9. CURRENT STATUS AND NEXT WORK
+==================================================
+
+Current phase: 5 — Application Integration.
+Current batch: 5.7 — Phase 5 Integration Review & Finalization.
+Implementation status: Review deliverables prepared; target-environment checks
+and user acceptance remain pending.
+
+The next step is to verify Python 3.11 compatibility and Streamlit runtime
+behavior, then request approval to close Phase 5.
+
+==================================================
+10. DEVELOPMENT PRINCIPLES
+==================================================
+
+Prioritize:
+- Data Accuracy
+- Data Integrity
+- Modularity
+- Maintainability
+- Simplicity
+- Testability
+- Reproducibility
+- Evidence-Based Progress
+
+Avoid overengineering.
+Do not skip phases without user approval.
+Do not mark a batch or phase complete solely because code was written.
